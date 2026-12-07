@@ -1,4 +1,4 @@
-V="1.0.0"; PH="919820012345"; TEL="+91 98200 12345"; MAIL="kunalcreativearts@gmail.com"
+V="1.1.0"; PH="919820012345"; TEL="+91 98200 12345"; MAIL="kunalcreativearts@gmail.com"
 ADDR="Shop No. 3 & 38, Jai Jawan Co-op Housing Society / Market, Sector 17, Vashi, Navi Mumbai, Maharashtra 400703"
 def ic(d): return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
 I=dict(phone="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2",
@@ -10,7 +10,22 @@ S=[("Visiting cards","Matte, gloss and textured cards that carry your brand."),(
 ("Catalogs and brochures","Company profiles, product catalogs and folded leaflets."),("Banners and posters","Standees, flex banners and posters for shops and events."),
 ("Labels and stickers","Die-cut and roll labels for packaging and promotions."),("T-shirt printing","Custom tees for teams, events and gifting."),
 ("Mug printing","Photo and logo mugs, single pieces or in bulk."),("Laser marking","Permanent marking for nameplates, tools and gifts.")]
-def ph(t): return f'<div class="ph" role="img" aria-label="{t} image placeholder">{ic(I["img"])}<span>{t}</span></div>'
+IM={"Visiting cards":("card","Business card mockup with colorful logo"),"Wedding cards":("wedding","Maroon and gold wedding invitation with envelope"),
+"Catalogs and brochures":("brochure","Corporate brochure cover and inside spread"),"Labels and stickers":("stickers","Printed round sticker sheets"),
+"T-shirt printing":("tshirt","White T-shirt with colorful paint splash print"),"Mug printing":("mug","White mug printed with a colorful logo"),
+"Laser marking":("nameplate","Laser engraved brushed metal nameplate"),"Business stationery":("card","Business card mockup with colorful logo"),
+"Event printing":("wedding","Maroon and gold wedding invitation with envelope"),"Packaging":("stickers","Printed round sticker sheets"),
+"Personalized gifts":("mug","White mug printed with a colorful logo"),"Marketing material":("brochure","Corporate brochure cover and inside spread"),
+"Signage":("nameplate","Laser engraved brushed metal nameplate"),"Our workshop":("workshop","Inside the print shop with offset press and paper stock"),
+"Visiting card":("card","Business card mockup with colorful logo"),"Wedding invitation":("wedding","Maroon and gold wedding invitation with envelope"),
+"Brochure":("brochure","Corporate brochure cover and inside spread"),"Printed mug":("mug","White mug printed with a colorful logo"),
+"Printed T-shirt":("tshirt","White T-shirt with colorful paint splash print"),"Engraved plate":("nameplate","Laser engraved brushed metal nameplate"),
+"Labels and stickers ":("stickers","Printed round sticker sheets")}
+def ph(t,k=None):
+    k=k or t
+    if k in IM:
+        f,a=IM[k];return f'<div class="ph"><img src="assets/img/{f}.webp?v={V}" alt="{a}" width="1000" loading="lazy" decoding="async"></div>'
+    return f'<div class="ph" role="img" aria-label="{t} image placeholder">{ic(I["img"])}<span>{t}</span></div>'
 def wa(m="Hello, I would like a quote."):
     from urllib.parse import quote
     return f"https://wa.me/{PH}?text={quote(m)}"
@@ -22,13 +37,13 @@ steps='<ol class="steps">'+"".join(f'<li class="rv"><h3>{a}</h3><p>{b}</p></li>'
 faq="".join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q,a in [("Can you design the artwork?","Yes. Share your logo and text and ask us for a design."),("Which file formats should I send?","PDF, AI, CDR or high-resolution images work best."),("How long will my order take?","It depends on quantity and finish. We confirm the date with your quote.")])
 cta=f'<section class="cta"><div class="wrap rv"><h2>Have something to print?</h2><p>Tell us the item, size and quantity.</p><a class="btn light" href="contact.html">Get a quote</a></div></section>'
 prods=[("Business stationery","Letterheads, envelopes, bill books and ID cards."),("Event printing","Invitations, passes, backdrops and standees."),("Packaging","Boxes, tags, sleeves and product labels."),("Personalized gifts","Mugs, T-shirts, keychains and engraved items."),("Marketing material","Flyers, catalogs, posters and brochures."),("Signage","Nameplates, boards and shop branding.")]
-def hero(h,p): return f'<section class="hero"><div class="sheets" aria-hidden="true">{"<i></i>"*12}</div><div class="wrap"><h1>{h}</h1><p>{p}</p><a class="btn" href="contact.html">Get a quote</a> <a class="btn ghost" href="{wa()}" target="_blank" rel="noopener">{ic(I["chat"])} WhatsApp us</a></div></section>'
-gal='<div class="filters">'+"".join(f'<button data-f="{f}" aria-pressed="{str(f=="All").lower()}">{f}</button>' for f in ["All","Cards","Marketing","Gifts"])+'</div><div class="grid">'+"".join(f'<button class="shot rv" data-c="{c}">{ph(n)}</button>' for n,c in [("Visiting card","Cards"),("Wedding invitation","Cards"),("Brochure","Marketing"),("Standee","Marketing"),("Printed mug","Gifts"),("Printed T-shirt","Gifts"),("Poster","Marketing"),("Engraved plate","Gifts")])+'</div><dialog id="box"><div></div><button class="btn">Close</button></dialog>'
+def hero(h,p): return f'<section class="hero"><img class="bg" src="assets/img/hero.webp?v={V}" alt="" aria-hidden="true" fetchpriority="high"><div class="wrap"><h1>{h}</h1><p>{p}</p><a class="btn" href="contact.html">Get a quote</a> <a class="btn ghost" href="{wa()}" target="_blank" rel="noopener">{ic(I["chat"])} WhatsApp us</a></div></section>'
+gal='<div class="filters">'+"".join(f'<button data-f="{f}" aria-pressed="{str(f=="All").lower()}">{f}</button>' for f in ["All","Cards","Marketing","Gifts"])+'</div><div class="grid">'+"".join(f'<button class="shot rv" data-c="{c}">{ph(n)}</button>' for n,c in [("Visiting card","Cards"),("Wedding invitation","Cards"),("Brochure","Marketing"),("Standee","Marketing"),("Printed mug","Gifts"),("Printed T-shirt","Gifts"),("Labels and stickers ","Marketing"),("Engraved plate","Gifts")])+'</div><dialog id="box"><div></div><button class="btn">Close</button></dialog>'
 form='<form id="quote" class="rv"><label>Name<input name="Name" required></label><label>Phone<input name="Phone" type="tel" required></label><label>Service<select name="Service">'+"".join(f'<option>{n}</option>' for n,_ in S)+'</select></label><label>Details<textarea name="Details" rows="4" placeholder="Size, quantity, date needed"></textarea></label><button class="btn">Send on WhatsApp</button></form>'
 info=f'<ul class="info rv"><li>{ic(I["phone"])}<a href="tel:+{PH}">{TEL}</a></li><li>{ic(I["mail"])}<a href="mailto:{MAIL}">{MAIL}</a></li><li>{ic(I["pin"])}<span>{ADDR}</span></li></ul>'
 mp='<iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=Kunal+Creative+Arts+Sector+17+Vashi&output=embed"></iframe>'
 P={
-"index":("Home",hero("Complete printing and branding solutions","Offset and digital printing, from business essentials to personalized gifts, with quality and speed.")+sec("Why print with us",why,cls="band")+sec("What we print",cards(S),"For individuals, businesses and events.")+sec("Products for every need",cards(prods[:3]),cls="band")+sec("How an order works",steps)+sec("Recent work",'<div class="grid">'+"".join(f'<div class="rv">{ph("Sample work "+str(i))}</div>' for i in range(1,5))+'</div><p><a class="btn" href="gallery.html">View gallery</a></p>',cls="band")+sec("Common questions",faq)+cta),
+"index":("Home",hero("Complete printing and branding solutions","Offset and digital printing, from business essentials to personalized gifts, with quality and speed.")+sec("Why print with us",why,cls="band")+sec("What we print",cards(S),"For individuals, businesses and events.")+sec("Products for every need",cards(prods[:3]),cls="band")+sec("How an order works",steps)+sec("Recent work",'<div class="grid">'+"".join(f'<div class="rv">{ph("Sample work "+str(i),k)}</div>' for i,k in enumerate(["Wedding invitation","Brochure","Labels and stickers ","Engraved plate"],1))+'</div><p><a class="btn" href="gallery.html">View gallery</a></p>',cls="band")+sec("Common questions",faq)+cta),
 "about":("About Us",hero("A print shop in Vashi","Design, print and customization under one roof in Sector 17.")+sec("Who we are",f'<div class="split"><p class="rv">Kunal Creative Arts handles offset and digital printing, branding material, personalized gifts and laser marking for customers in Navi Mumbai.</p><div class="rv">{ph("Our workshop")}</div></div>')+sec("What you can expect",why,cls="band")+sec("How we work",steps)+cta),
 "services":("Services",hero("Printing services","Choose a service and ask for a quote.")+sec("All services",cards(S))+sec("Common questions",faq,cls="band")+cta),
 "products":("Products",hero("Products","Printed and customized items for work, events and gifting.")+sec("Browse by need",cards(prods))+cta),
