@@ -49,12 +49,12 @@ P={
 "products":("Products",hero("Products","Printed and customized items for work, events and gifting.")+sec("Browse by need",cards(prods))+cta),
 "gallery":("Gallery",hero("Gallery","A look at the kinds of work we print.")+sec("Our work",gal)+cta),
 "contact":("Contact Us",hero("Get a quote","Fill in the form and it opens in WhatsApp, ready to send.")+sec("Contact us",f'<div class="split">{form}<div>{info}{mp}</div></div>'))}
-logo=f'<a href="index.html?v={V}" class="logo"><img src="assets/logo.svg?v={V}" alt="Kunal Creative Arts" width="220" height="60"></a>'
+logo=f'<a href="index.html?v={V}" class="logo"><img src="assets/logo.png?v={V}" alt="Kunal Creative Arts - One Stop Graphic Design &amp; Print Company" width="108" height="64"></a>'
 for k,(t,body) in P.items():
     def a(f,n): return f'<a href="{f}.html"'+(' aria-current="page"' if f==k else '')+f'>{n}</a>'
     drop='<div class="drop">'+a("services","Services ▾")+'<div>'+"".join(f'<a href="services.html">{n}</a>' for n,_ in S)+'</div></div>'
     nav=a("index","Home")+a("about","About Us")+drop+a("products","Products")+a("gallery","Gallery")+a("contact","Contact Us")
-    open(k+".html","w").write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | Kunal Creative Arts, Vashi</title><meta name="description" content="Offset and digital printing, cards, banners, gifts and laser marking in Vashi, Navi Mumbai."><link rel="icon" href="assets/mark.svg?v={V}"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css?v={V}"></head><body>
+    open(k+".html","w").write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | Kunal Creative Arts, Vashi</title><meta name="description" content="Offset and digital printing, cards, banners, gifts and laser marking in Vashi, Navi Mumbai."><link rel="icon" href="assets/mark.png?v={V}"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css?v={V}"></head><body>
 <header><div class="wrap top"><a href="tel:+{PH}">{ic(I["phone"])}{TEL}</a><a href="mailto:{MAIL}">{ic(I["mail"])}{MAIL}</a></div><div class="wrap bar">{logo}<button class="menu" aria-label="Menu" aria-expanded="false">{ic("M4 7h16M4 12h16M4 17h16")}</button><nav>{nav}<a class="btn" href="contact.html">Get a quote</a></nav></div></header>
 <main>{body}</main>
 <footer><div class="wrap split"><div>{logo}<p>Design, print and customize.</p></div>{info}</div></footer>
@@ -62,6 +62,3 @@ for k,(t,body) in P.items():
 <div class="dock"><a href="tel:+{PH}">{ic(I["phone"])}Call</a><a href="{wa()}" target="_blank" rel="noopener">{ic(I["chat"])}WhatsApp</a><a href="contact.html">{ic(I["pen"])}Get a quote</a></div>
 <script src="assets/main.js?v={V}"></script></body></html>''')
 import os; os.makedirs("assets",exist_ok=True)
-K='<path fill="#f6b21b" d="M4 4h12v26L4 40z"/><path fill="#3346a8" d="M16 28L38 4h16L22 38z"/><path fill="#951b3f" d="M4 40l18-14 30 30H36L16 38v18H4z"/>'
-open("assets/mark.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">{K}</svg>')
-open("assets/logo.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60">{K}<g font-family="Arial" fill="#151a38"><g font-size="21" font-weight="bold"><text x="62" y="21">Kunal</text><text x="62" y="42">Creative Arts</text></g><text x="62" y="56" font-size="10">Design | Print | Customize</text></g></svg>')
