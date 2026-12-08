@@ -49,7 +49,7 @@ P={
 "products":("Products",hero("Products","Printed and customized items for work, events and gifting.")+sec("Browse by need",cards(prods))+cta),
 "gallery":("Gallery",hero("Gallery","A look at the kinds of work we print.")+sec("Our work",gal)+cta),
 "contact":("Contact Us",hero("Get a quote","Fill in the form and it opens in WhatsApp, ready to send.")+sec("Contact us",f'<div class="split">{form}<div>{info}{mp}</div></div>'))}
-logo=f'<a href="index.html?v={V}" class="logo"><img src="assets/logo.png?v={V}" alt="Kunal Creative Arts - One Stop Graphic Design &amp; Print Company" width="108" height="64"></a>'
+logo=f'<a href="index.html?v={V}" class="logo"><img src="assets/logo.webp?v={V}" alt="Kunal Creative Arts - One Stop Graphic Design &amp; Print Company" width="96" height="96"></a>'
 for k,(t,body) in P.items():
     def a(f,n): return f'<a href="{f}.html"'+(' aria-current="page"' if f==k else '')+f'>{n}</a>'
     drop='<div class="drop">'+a("services","Services ▾")+'<div>'+"".join(f'<a href="services.html">{n}</a>' for n,_ in S)+'</div></div>'

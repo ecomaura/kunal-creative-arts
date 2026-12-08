@@ -35,3 +35,5 @@ footer{background:var(--g);padding:36px 0}
 .ph{overflow:hidden;background:#e4e5ea}.ph img{display:block;width:100%;height:100%;object-fit:cover}
 dialog .ph{aspect-ratio:auto}dialog .ph img{height:auto;max-height:75vh;object-fit:contain}
 @media(max-width:900px){.hero:before{background:#0b0c10b3}}
+
+footer .logo img{width:150px;height:150px}
